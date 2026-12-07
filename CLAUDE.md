@@ -10,13 +10,13 @@ This is a Slack bot for the Lullabot workspace built with TypeScript and the Sla
 
 ```bash
 # Development
-npm run dev          # Run in development mode with hot reload (nodemon + ts-node)
+npm run dev          # Run in development mode with hot reload (tsx --watch)
 npm run build        # Compile TypeScript to JavaScript
 npm run watch        # Watch mode compilation (tsc -w)
 npm start            # Production mode - builds and runs (node dist/bot.js)
 
 # Testing
-npm test             # Run Jest tests with forceExit
+npm test             # Run Vitest once (vitest run)
 npm test -- -t "Factoids Plugin"  # Run specific test suite
 
 # Utilities  
@@ -82,11 +82,11 @@ export default myPlugin;
 
 ## Testing Strategy
 
-- **Jest Framework**: Uses ts-jest preset with Node environment
-- **Test Location**: `**/__tests__/**/*.test.ts` pattern
+- **Vitest**: Runs TypeScript tests directly; config in `vitest.config.ts` (excludes `dist/` and `node_modules/`)
+- **Test Location**: `src/**/__tests__/*.test.ts` (plugins and services)
 - **Factoid Tests**: Comprehensive pattern matching validation in `src/plugins/__tests__/factoids.test.ts`
 - **Test Arrays**: `shouldMatchPatterns` and `shouldNotMatchPatterns` for validation
-- **Coverage**: Automatic coverage collection with text and lcov reporters
+- **CI**: `.github/workflows/ci.yml` runs build and tests, then boots the production Docker image and checks every plugin loads (`scripts/boot-check.sh`)
 
 ## Environment Configuration
 
@@ -95,7 +95,7 @@ Required environment variables:
 - `BOT_TOKEN`: Slack Bot User OAuth Token (xoxb-)
 - `SLACK_APP_TOKEN`: App-level token (xapp-)
 - `CLIENT_SIGNING_SECRET`: Slack app signing secret
-- `NODE_ENV`: Set to 'production' for compiled JS, 'development' for ts-node
+- `NODE_ENV`: Set to 'production' for compiled JS, 'development' for tsx
 
 Optional environment variables:
 
@@ -126,7 +126,7 @@ Bot uses Slack Socket Mode for real-time events:
 - **Target**: ES2020 with CommonJS modules
 - **Strict Mode**: Full TypeScript strict checking enabled
 - **Slack Types**: Uses official `@slack/types` package
-- **Module Resolution**: Node-style module resolution
+- **Module Resolution**: `bundler`, with `module: commonjs` so the plugin loader's dynamic `import()` compiles to `require()`
 - **Build Output**: `dist/` directory for production
 
 ## GitHub Issue Type Field Management
