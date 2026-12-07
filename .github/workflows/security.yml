@@ -33,7 +33,7 @@ jobs:
         continue-on-error: true
 
       - name: Scan for secrets (Pull Request)
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
         if: github.event_name == 'pull_request'
         with:
           path: ./
@@ -42,7 +42,7 @@ jobs:
           extra_args: --debug --only-verified
 
       - name: Scan for secrets (Push)
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71 # v3.100.1
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         with:
           path: ./

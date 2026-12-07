@@ -54,7 +54,7 @@ GITHUB_TOKEN=your-github-personal-access-token
 ### Development Commands
 
 ```bash
-npm run dev      # Run in development mode with ts-node
+npm run dev      # Run in development mode with tsx (hot reload)
 npm run build    # Build TypeScript to JavaScript
 npm start        # Build and run the production version
 npm run watch    # Watch for changes and rebuild

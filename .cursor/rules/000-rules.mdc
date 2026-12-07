@@ -56,7 +56,7 @@ alwaysApply: true
 
 ## Testing Guidelines
 
-- Use Jest for testing
+- Use Vitest for testing
 - Utilize AAA pattern for each test
 - Test for logic, not UI
 - Mock external dependencies like fs and Slack API calls
