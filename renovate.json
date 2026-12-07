@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":gitSignOff"
+    ":gitSignOff",
+    "customManagers:githubActionsVersions"
   ],
   "timezone": "America/New_York",
   "schedule": ["* 0-5 * * *"],
@@ -38,6 +39,12 @@
     {
       "matchManagers": ["github-actions"],
       "groupName": "github-actions",
+      "commitMessagePrefix": "ci:"
+    },
+    {
+      "description": "Update the trufflehog action and the trufflehog Docker image in security.yml (TRUFFLEHOG_VERSION) in one PR so scans stay on one version",
+      "matchPackageNames": ["trufflesecurity/trufflehog"],
+      "groupName": "trufflehog",
       "commitMessagePrefix": "ci:"
     },
     {

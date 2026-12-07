@@ -9,6 +9,12 @@ on:
     # Run security audit daily at 2 AM UTC
     - cron: '0 2 * * *'
 
+env:
+  # Docker image for the full filesystem scans. Keep in step with the
+  # trufflesecurity/trufflehog action pin below; Renovate updates both together.
+  # renovate: datasource=docker depName=trufflesecurity/trufflehog
+  TRUFFLEHOG_VERSION: 3.100.1
+
 jobs:
   security-audit:
     runs-on: ubuntu-latest
@@ -54,13 +60,13 @@ jobs:
         if: github.event_name == 'push' && github.event.before == '0000000000000000000000000000000000000000'
         run: |
           echo "🔍 Running full scan for initial branch push..."
-          docker run --rm -v "$PWD:/pwd" trufflesecurity/trufflehog:3.90.6 filesystem /pwd --only-verified --fail
+          docker run --rm -v "$PWD:/pwd" "trufflesecurity/trufflehog:${TRUFFLEHOG_VERSION}" filesystem /pwd --only-verified --fail
 
       - name: Full repository scan (Scheduled)
         if: github.event_name == 'schedule'
         run: |
           echo "🔍 Running full repository scan for secrets..."
-          docker run --rm -v "$PWD:/pwd" trufflesecurity/trufflehog:3.90.6 filesystem /pwd --only-verified --fail
+          docker run --rm -v "$PWD:/pwd" "trufflesecurity/trufflehog:${TRUFFLEHOG_VERSION}" filesystem /pwd --only-verified --fail
 
       - name: Run tests
         run: npm test
