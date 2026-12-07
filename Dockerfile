@@ -1,4 +1,4 @@
-FROM node:22.12.0-alpine3.19 as build
+FROM node:24.21.0-alpine AS build
 
 WORKDIR /app
 COPY . .
