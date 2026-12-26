@@ -13,7 +13,7 @@ env:
   # Docker image for the full filesystem scans. Keep in step with the
   # trufflesecurity/trufflehog action pin below; Renovate updates both together.
   # renovate: datasource=docker depName=trufflesecurity/trufflehog
-  TRUFFLEHOG_VERSION: 3.100.2
+  TRUFFLEHOG_VERSION: 3.101.0
 
 jobs:
   security-audit:
@@ -39,7 +39,7 @@ jobs:
         continue-on-error: true
 
       - name: Scan for secrets (Pull Request)
-        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # v3.100.2
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # v3.101.0
         if: github.event_name == 'pull_request'
         with:
           path: ./
@@ -48,7 +48,7 @@ jobs:
           extra_args: --debug --only-verified
 
       - name: Scan for secrets (Push)
-        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821 # v3.100.2
+        uses: trufflesecurity/trufflehog@3dc82c45120c916f3c5bbc5d56f4a75bbb70cb47 # v3.101.0
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         with:
           path: ./
